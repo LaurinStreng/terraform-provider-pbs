@@ -59,7 +59,7 @@ func TestAccResourceGotifyNotification(t *testing.T) {
 | `medium` | Creates datastores or objects that depend on them (datastores, jobs) | `-p 4` |
 | `heavy` | Needs external services/credentials (S3); skipped when credentials are unset | `-p 1` |
 
-Resource annotations: `access`, `datastore`, `endpoints`, `jobs`, `metrics`, `notifications`, `remotes`.
+Resource annotations: `access`, `acme`, `datastore`, `endpoints`, `jobs`, `metrics`, `notifications`, `remotes`.
 
 ### Writing tests
 

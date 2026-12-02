@@ -8,6 +8,13 @@
 # PBS uses the unofficial community image ayufan/proxmox-backup-server.
 # Default login: admin@pbs / pbspbs. Some features (removable datastores,
 # ZFS/disk management) are not available inside a container.
+#
+# Pebble (Let's Encrypt's ACME test CA) serves https://pebble:14000/dir for
+# the ACME tests. PEBBLE_VA_ALWAYS_VALID=1 makes every challenge pass, so no
+# domain has to resolve. PBS trusts Pebble's TLS certificate because the
+# public Pebble test root (testdata/pebble/pebble-minica.crt, copied from the
+# image's /test/certs/pebble.minica.pem) is installed into the system CA
+# store by update-ca-certificates before the image's own entrypoint runs.
 
 name: pbs-testacc
 
@@ -15,6 +22,14 @@ services:
   pbs:
     image: ayufan/proxmox-backup-server:${PBS_IMAGE_TAG:-v4}
     hostname: pbs
+    # Install the Pebble test root, then start the image's normal entrypoint.
+    # Setting entrypoint resets the image CMD, so it is repeated in command.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - update-ca-certificates >/dev/null && exec /runit/entrypoint.sh "$$@"
+      - --
+    command: ["runsvdir", "/runit"]
     ports:
       - "8007:8007"
     tmpfs:
@@ -24,7 +39,19 @@ services:
       - pbs-lib:/var/lib/proxmox-backup
       - pbs-log:/var/log/proxmox-backup
       - pbs-datastore:/datastore
+      - ./testdata/pebble/pebble-minica.crt:/usr/local/share/ca-certificates/pebble-minica.crt:ro
     restart: unless-stopped
+
+  pebble:
+    image: ghcr.io/letsencrypt/pebble:2.10.3
+    # The image's default config (test/config/pebble-config.json) listens on
+    # 14000 (ACME) and 15000 (management, e.g. /roots/0 for the issuing root).
+    ports:
+      - "14000:14000"
+      - "15000:15000"
+    environment:
+      PEBBLE_VA_ALWAYS_VALID: "1"
+      PEBBLE_WFE_NONCEREJECT: "0"
 
   influxdb:
     image: influxdb:2.7-alpine
