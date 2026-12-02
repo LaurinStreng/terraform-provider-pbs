@@ -2,7 +2,7 @@
 
 All notable changes to this provider are documented in this file.
 
-## Unreleased
+## 1.1.0 (2026-12-02)
 
 ### Features
 
@@ -19,6 +19,13 @@ All notable changes to this provider are documented in this file.
     `pbs_acme_plugins`, `pbs_acme_directories`.
 - Test environment: Pebble ACME test server in `docker-compose.yml`
   (`PBS_TEST_ACME_DIRECTORY`).
+
+### Dependencies
+
+- `terraform-plugin-log` 0.11.0, `terraform-plugin-docs` 0.25.0.
+- `testify` 1.12.1 (tests only).
+- GitHub Actions moved to their current major versions and are pinned to
+  commit SHAs.
 
 ## 1.0.2 (2026-11-27)
 
