@@ -74,6 +74,9 @@ func InitEnvironment(t *testing.T) *Environment {
 			"WebhookHost":     envOr("PBS_TEST_WEBHOOK_HOST", "webhook"),
 			"WebhookPort":     envOr("PBS_TEST_WEBHOOK_PORT", "8080"),
 			"DatastoreRoot":   strings.TrimRight(envOr("PBS_TEST_DATASTORE_ROOT", "/datastore"), "/"),
+			// ACMEDirectory is empty unless an ACME test CA (Pebble) is configured;
+			// tests that need it skip via SkipUnlessEnv("PBS_TEST_ACME_DIRECTORY").
+			"ACMEDirectory": os.Getenv("PBS_TEST_ACME_DIRECTORY"),
 		},
 	}
 }

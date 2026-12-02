@@ -26,6 +26,7 @@ A Terraform provider for managing [Proxmox Backup Server](https://www.proxmox.co
 - **Metrics**: InfluxDB HTTP/UDP metrics servers
 - **Notifications**: SMTP, Gotify, Sendmail and webhook targets plus notification matchers
 - **Access control**: users, API tokens (with secret rotation) and ACL permissions
+- **ACME certificates**: accounts, DNS challenge plugins, node domains and certificate ordering (Let's Encrypt or any ACME CA)
 - **Data sources** for all of the above
 - Full lifecycle support: create, read, update, delete and import
 
@@ -38,7 +39,6 @@ Not supported yet, but on the roadmap (contributions welcome — open an issue t
 - [ ] **Traffic control** rules (bandwidth limits)
 - [ ] **Tape**: drives, changers, media pools, tape backup jobs
 - [ ] **Node configuration**: DNS, time zone, HTTP proxy, network interfaces
-- [ ] **Certificates & ACME** accounts and domains
 - [ ] **Disks**: ZFS pools and directory storage creation
 
 ## Requirements

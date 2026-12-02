@@ -2,6 +2,24 @@
 
 All notable changes to this provider are documented in this file.
 
+## Unreleased
+
+### Features
+
+- ACME certificates:
+  - `pbs_acme_account`: register ACME accounts (Let's Encrypt or any ACME
+    directory, optional External Account Binding); contact updates in place.
+    Registrations that the ACME server rejects because of a malformed account
+    key from PBS ("invalid EC public key") are retried with a new key.
+  - `pbs_acme_plugin`: DNS challenge plugins (`data` as a sensitive map).
+  - `pbs_acme_node_config`: the node's ACME account and up to 5 domains.
+  - `pbs_acme_certificate`: order the proxy certificate; `triggers` re-order on
+    changes, destroy reverts to a self-signed certificate.
+  - Data sources: `pbs_acme_account`, `pbs_acme_accounts`, `pbs_acme_plugin`,
+    `pbs_acme_plugins`, `pbs_acme_directories`.
+- Test environment: Pebble ACME test server in `docker-compose.yml`
+  (`PBS_TEST_ACME_DIRECTORY`).
+
 ## 1.0.2 (2026-11-27)
 
 ### Features

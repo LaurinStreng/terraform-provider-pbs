@@ -26,6 +26,7 @@ import (
 
 	"github.com/LaurinStreng/terraform-provider-pbs/fwprovider/config"
 	datasourcesaccess "github.com/LaurinStreng/terraform-provider-pbs/fwprovider/datasources/access"
+	datasourcesacme "github.com/LaurinStreng/terraform-provider-pbs/fwprovider/datasources/acme"
 	datasourcesdatastores "github.com/LaurinStreng/terraform-provider-pbs/fwprovider/datasources/datastores"
 	datasourcesendpoints "github.com/LaurinStreng/terraform-provider-pbs/fwprovider/datasources/endpoints"
 	datasourcesjobs "github.com/LaurinStreng/terraform-provider-pbs/fwprovider/datasources/jobs"
@@ -33,6 +34,7 @@ import (
 	datasourcesnotifications "github.com/LaurinStreng/terraform-provider-pbs/fwprovider/datasources/notifications"
 	"github.com/LaurinStreng/terraform-provider-pbs/fwprovider/datasources/remotes"
 	"github.com/LaurinStreng/terraform-provider-pbs/fwprovider/resources/access"
+	"github.com/LaurinStreng/terraform-provider-pbs/fwprovider/resources/acme"
 	"github.com/LaurinStreng/terraform-provider-pbs/fwprovider/resources/datastores"
 	"github.com/LaurinStreng/terraform-provider-pbs/fwprovider/resources/endpoints"
 	"github.com/LaurinStreng/terraform-provider-pbs/fwprovider/resources/jobs"
@@ -272,6 +274,12 @@ func (p *pbsProvider) DataSources(_ context.Context) []func() datasource.DataSou
 		datasourcesaccess.NewUsersDataSource,
 		datasourcesaccess.NewACLsDataSource,
 		datasourcesaccess.NewRolesDataSource,
+		// ACME
+		datasourcesacme.NewACMEAccountsDataSource,
+		datasourcesacme.NewACMEAccountDataSource,
+		datasourcesacme.NewACMEPluginsDataSource,
+		datasourcesacme.NewACMEPluginDataSource,
+		datasourcesacme.NewACMEDirectoriesDataSource,
 	}
 }
 
@@ -301,5 +309,10 @@ func (p *pbsProvider) Resources(_ context.Context) []func() resource.Resource {
 		access.NewUserResource,
 		access.NewAPITokenResource,
 		access.NewACLResource,
+		// ACME
+		acme.NewACMEAccountResource,
+		acme.NewACMEPluginResource,
+		acme.NewACMENodeConfigResource,
+		acme.NewACMECertificateResource,
 	}
 }
